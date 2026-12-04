@@ -81,7 +81,7 @@ Permissions: "cookies" is used only to notice sign-in and sign-out (changes to t
 
 - Icon: `icons/icon-128.png` (in the package).
 - Chrome small promo tile (440×280): `store/promo-tile-440x280.png`, rendered from `store/promo-tile.svg`.
-- Screenshots: taken by hand, see below.
+- Screenshots: rendered automatically in CI by `.github/scripts/screenshots.mjs` (`popup-1280x800.png`, `options-1280x800.png` and `options-accounts-1280x800.png`) and bundled in the `store-assets` workflow artifact and `account-pin-<version>-store-assets.zip` on each GitHub release. Manual fallback steps are below.
 
 ## Screenshots
 
@@ -105,7 +105,7 @@ Take them in a **separate browser profile** with no Google account and no Google
    await chrome.storage.sync.set({
      settings: {
        defaultEmail: "personal@example.com",
-       overrides: { cloudConsole: "work@example.com", analytics: "work@example.com", gemini: "work@example.com", search: "off" },
+       overrides: { calendar: "work@example.com", cloudConsole: "work@example.com", analytics: "work@example.com", gemini: "work@example.com", search: "off" },
      },
    });
    location.reload();

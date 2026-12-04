@@ -1,6 +1,7 @@
 # Runs on a version tag (v0.5.1 for manifest version 0.5.1): checks the tag
-# and the changelog, builds the package with the CI workflow, attaches it to a
-# GitHub release, and submits it to AMO and the Chrome Web Store.
+# and the changelog, builds the package and store assets with the CI workflow,
+# attaches both zips to a GitHub release, and submits the package to AMO and
+# the Chrome Web Store.
 #
 # The store jobs only run once they are set up (see RELEASING.md), and only
 # update existing listings: the first submission to each store is manual. They
@@ -57,13 +58,21 @@ jobs:
         with:
           name: package
           path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-assets
+          path: store-assets
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
+          zip -j "dist/account-pin-$VERSION-store-assets.zip" store-assets/*
           .github/scripts/release-notes.sh "$VERSION" > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "$VERSION" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/account-pin-$VERSION.zip" \
+            "dist/account-pin-$VERSION-store-assets.zip" \
+            --verify-tag --title "$VERSION" --notes-file notes.md
 
   amo:
     needs: [version, build]

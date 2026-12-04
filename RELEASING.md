@@ -79,7 +79,7 @@ docker run --rm -v "$PWD/store":/src:ro alpine:3.22 sh -c 'apk add -q --no-cache
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request: `node --test`, `web-ext lint`, the build, and a check that the zip holds only the extension's files (`.github/scripts/check-zip.sh`). The zip is kept as the run's `package` artifact. The CI build is the one that goes to the stores, so its `--ignore-files` list is the one to keep up to date. Dependabot (`.github/dependabot.yml`) bumps the SHA-pinned actions, holding back releases younger than two weeks; web-ext stays pinned by hand.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: `node --test`, `web-ext lint`, the build, and a check that the zip holds only the extension's files (`.github/scripts/check-zip.sh`). The zip is kept as the run's `package` artifact. In parallel, the `store-assets` job renders `popup-1280x800.png`, `options-1280x800.png` and `options-accounts-1280x800.png` from the real extension pages with a fake `chrome` stub (`.github/scripts/screenshots.mjs`, pinned `playwright-core` on the throwaway runner, no secrets) and uploads them alongside `promo-tile-440x280.png`, `icon-128.png` and `listing.md` as the `store-assets` artifact. The CI build is the one that goes to the stores, so its `--ignore-files` list is the one to keep up to date. Dependabot (`.github/dependabot.yml`) bumps the SHA-pinned actions, holding back releases younger than two weeks; `web-ext` and `playwright-core` stay pinned by hand.
 
 ## Before tagging
 
@@ -102,14 +102,14 @@ docker run --rm -v "$PWD":/src:ro -v "$PWD/web-ext-artifacts":/out -w /src node:
 Tag the commit and push the tag: `git tag v0.5.1 && git push origin v0.5.1`. The release workflow (`.github/workflows/release.yml`) then:
 
 1. checks that the tag matches the manifest version and that `CHANGELOG.md` has a released section for it;
-2. builds and checks the package with the CI workflow;
-3. creates a GitHub release with the zip attached and the changelog section as notes;
+2. builds and checks the package and renders the store assets with the CI workflow;
+3. creates a GitHub release with `account-pin-<version>.zip` and `account-pin-<version>-store-assets.zip` attached and the changelog section as notes;
 4. if set up (below), submits the zip to AMO as a new listed version, with the changelog section as release notes (`.github/scripts/amo-publish.sh`). It calls AMO API v5 with curl rather than `web-ext sign`, so no npm dependency tree runs next to the API secret. AMO signs and publishes it after its automatic review. A human review can still happen after publication, so answer reviewer emails promptly;
 5. if set up, uploads the zip to the Chrome Web Store and submits it for review with `DEFAULT_PUBLISH`, so it goes live once approved (`.github/scripts/cws-publish.sh`, API v2). Expect a review of a few days; sensitive permissions (cookies, Google hosts) can stretch it. Don't release again while a review is pending: cancel the pending submission in the dashboard first.
 
 The store jobs run in the `release` environment. With required reviewers set on it, every release waits for your approval before anything reaches a store.
 
-**First release:** the store jobs stay off until their variables are set, because the first submission to each store has to go through the dashboard to fill in the listing. Take the zip from the GitHub release and upload it by hand. In Chrome, submit with **deferred publishing** so you choose when it goes live after approval.
+**First release:** the store jobs stay off until their variables are set, because the first submission to each store has to go through the dashboard to fill in the listing. Take `account-pin-<version>.zip` and `account-pin-<version>-store-assets.zip` from the GitHub release and upload them by hand. In Chrome, submit with **deferred publishing** so you choose when it goes live after approval.
 
 Write the changelog with reviewers in mind: AMO shows it as release notes and Chrome reviewers read it. Call out permission changes there (see `AGENTS.md` for why they're expensive).
 
