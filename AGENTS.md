@@ -105,7 +105,7 @@ Decisions made for the store listings (2026-11-02) that code changes have to res
 - `popup.html` / `popup.js`: toolbar popup; the active tab's service, the default account and the detected accounts.
 - `icons/`: `icon.svg` is the source, the PNGs are rendered from it (command in `RELEASING.md`). The SVG is left out of the package.
 - `tests/`: Node checks of `services.js` and `accounts.js` (`node --test`). Fake emails only.
-- `store/`: listing texts and screenshot steps (`listing.md`), the Chrome promo tile and its SVG source.
+- `store/`: listing texts and screenshot steps (`listing.md`), the Chrome promo tile, the GitHub/social preview (`social-preview.svg` → `social-preview-1280x640.png`), and the large square icon (`icon-1024.png`).
 - `README.md` (doubles as the homepage), `PRIVACY.md`, `CHANGELOG.md`, `LICENSE` (MIT), `RELEASING.md` (store disclosures, packaging and the release checklist). One-time steps for the first store release are tracked in a GitHub issue, not in the repo.
 - `AGENTS.md`: this file. `CLAUDE.md` only imports it.
 - `.github/`: CI on every push and pull request, the release workflow for version tags (GitHub release, AMO, Chrome Web Store), their shell scripts, and Dependabot for the pinned actions. Described in `RELEASING.md`.

@@ -71,10 +71,10 @@ Listing tips:
 docker run --rm -v "$PWD/icons":/src:ro alpine:3.22 sh -c 'apk add -q --no-cache rsvg-convert >/dev/null && mkdir /out && for s in 16 32 48 128; do rsvg-convert -w $s -h $s /src/icon.svg -o /out/icon-$s.png; done && tar -C /out -cf - .' | tar -C icons -xf -
 ```
 
-The Chrome promo tile, `store/promo-tile-440x280.png`, is rendered from `store/promo-tile.svg` the same way, with the Inter font installed in the container:
+The Chrome promo tile (`store/promo-tile-440x280.png`) and GitHub/social preview (`store/social-preview-1280x640.png`) are rendered from their SVGs the same way, with the Inter font installed in the container, and `store/icon-1024.png` is rendered at 1024×1024 from `icons/icon.svg`:
 
 ```
-docker run --rm -v "$PWD/store":/src:ro alpine:3.22 sh -c 'apk add -q --no-cache rsvg-convert font-inter >&2 && mkdir /out && rsvg-convert -w 440 -h 280 /src/promo-tile.svg -o /out/promo-tile-440x280.png && tar -C /out -cf - .' | tar -C store -xf -
+docker run --rm -v "$PWD/store":/src:ro -v "$PWD/icons":/icons:ro alpine:3.22 sh -c 'apk add -q --no-cache rsvg-convert font-inter >&2 && mkdir /out && rsvg-convert -w 440 -h 280 /src/promo-tile.svg -o /out/promo-tile-440x280.png && rsvg-convert -w 1280 -h 640 /src/social-preview.svg -o /out/social-preview-1280x640.png && rsvg-convert -w 1024 -h 1024 /icons/icon.svg -o /out/icon-1024.png && tar -C /out -cf - .' | tar -C store -xf -
 ```
 
 ## CI
