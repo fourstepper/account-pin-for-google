@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px system-ui, sans-serif; margin: 12px; }
+      input[type="text"] { font: 12px ui-monospace, monospace; width: 240px; }
+      input.invalid { outline: 2px solid #c33; }
+      table { border-collapse: collapse; }
+      th { text-align: left; font-weight: 600; }
+      th, td { padding: 3px 12px 3px 0; vertical-align: top; }
+      .pages, .hint { color: #666; font-size: 11px; }
+      .result { font: 12px ui-monospace, monospace; }
+      ul { font: 12px ui-monospace, monospace; padding-left: 18px; white-space: pre-wrap; }
+      h3 { font-size: 13px; margin: 16px 0 4px; }
+      #status { margin-left: 8px; color: #2a7; }
+      .error, #status.error { color: #c33; }
+      .warn { color: #b60; }
+      #refresh-status { font-weight: normal; }
+      #account-status { color: #666; }
+      #accounts-warning { border: 1px solid; padding: 6px 8px; }
+      #accounts-warning:empty { display: none; }
+      body.stale #accounts, body.stale .result { color: #999; }
+      pre { font: 11px ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <p>Pinned services open with their account unless the URL already picks one (<code>authuser=</code> or <code>/u/N/</code>). <code>/u/0/</code> counts only when you got there from a Google page, e.g. the account switcher; a bookmarked or typed <code>/u/0/</code> link opens with the pinned account.</p>
+    <p id="accounts-warning"></p>
+    <p>
+      <label>Default account <input id="default" type="text" list="known" spellcheck="false" placeholder="none" /></label>
+    </p>
+    <p class="hint">Used by every service below that doesn't set its own account. Leave it empty to pin only the services you set.</p>
+
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Account</th><th>Off</th><th>Opens with</th></tr>
+      </thead>
+      <tbody id="services"></tbody>
+    </table>
+    <datalist id="known"></datalist>
+    <p>
+      <button id="save">Save</button>
+      <button id="reset">Reset to defaults</button>
+      <span id="status"></span>
+    </p>
+    <p id="rules-error" class="error"></p>
+
+    <h3>Signed-in Google accounts in this browser <button id="refresh">Refresh</button> <span id="refresh-status"></span></h3>
+    <p id="account-status"></p>
+    <ul id="accounts"></ul>
+    <details>
+      <summary>Raw ListAccounts response</summary>
+      <pre id="raw"></pre>
+    </details>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# Keeps the SHA-pinned actions in the workflows up to date. The cooldown holds
+# back releases younger than two weeks, as for web-ext (see AGENTS.md); web-ext
+# itself is pinned in the workflows and bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14

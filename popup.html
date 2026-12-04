@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px system-ui, sans-serif; margin: 10px; width: 320px; }
+      h3 { font-size: 13px; margin: 12px 0 4px; }
+      h3:first-child { margin-top: 0; }
+      select { font: 12px ui-monospace, monospace; width: 100%; box-sizing: border-box; }
+      label { display: block; }
+      .hint { color: #666; font-size: 11px; margin: 4px 0; }
+      .result { font: 12px ui-monospace, monospace; margin: 4px 0; }
+      ul { font: 12px ui-monospace, monospace; padding-left: 18px; margin: 4px 0; white-space: pre-wrap; }
+      p { margin: 6px 0; }
+      .error { color: #c33; }
+      .warn { color: #b60; }
+      #account-status { color: #666; font-size: 11px; }
+      #refresh-status { font-weight: normal; }
+      #accounts-warning { border: 1px solid; padding: 6px 8px; margin-top: 0; }
+      #accounts-warning:empty, #rules-error:empty, #tab-error:empty { display: none; }
+      body.stale #accounts, body.stale .result { color: #999; }
+      footer { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <p id="accounts-warning"></p>
+
+    <section id="tab" hidden>
+      <h3><span id="tab-service"></span> (this tab)</h3>
+      <select id="tab-account"></select>
+      <p id="tab-result" class="result"></p>
+      <button id="reopen">Reload this tab with it</button>
+      <p class="hint">Changes apply to pages opened from now on. Reloading here drops the account the address already names.</p>
+      <p id="tab-error" class="error"></p>
+    </section>
+
+    <h3><label for="default">Default account</label></h3>
+    <select id="default"></select>
+    <p class="hint">Used by every service that doesn't set its own account.</p>
+
+    <h3>Signed-in accounts <button id="refresh">Refresh</button> <span id="refresh-status"></span></h3>
+    <ul id="accounts"></ul>
+    <p id="account-status"></p>
+
+    <p id="rules-error" class="error"></p>
+    <footer><a href="#" id="options">All services and settings…</a></footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
