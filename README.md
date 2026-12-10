@@ -1,5 +1,11 @@
 # Account Pin for Google™
 
+<p>
+  <a href="https://chromewebstore.google.com/detail/account-pin-for-google/bdgnbboenhgedddchcmkleccjfblfcoh"><img src="store/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" height="58"></a>
+  &nbsp;
+  <a href="https://addons.mozilla.org/firefox/addon/account-pin-for-google/"><img src="store/firefox-addons-badge.svg" alt="Get the add-on for Firefox" height="58"></a>
+</p>
+
 A Chrome and Firefox extension that opens Google services with a fixed Google account: Maps always with your personal account, Cloud Console always with your work account, and so on.
 
 With several Google accounts signed in, Google opens most services with the first one. Account Pin adds the account's number to the address when you open a service (`authuser=<n>`, or `/u/<n>/` in place of `/u/0/`), so it starts with the account you chose. Links that already pick an account, such as Google's own account switcher, are left alone.
